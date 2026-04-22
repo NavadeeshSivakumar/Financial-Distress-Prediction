@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Financial Distress Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Financial Distress Predictor</h1>
+        <p class="subtitle">Enter company financial details below</p>
+
+        {% if error %}
+        <div class="error">⚠️ {{ error }}</div>
+        {% endif %}
+
+        <form action="/predict" method="POST">
+            <div class="form-group">
+                <label>Return on Assets (ROA)</label>
+                <input type="number" name="roa" step="0.001" 
+                       placeholder="e.g. 0.13" required>
+            </div>
+            <div class="form-group">
+                <label>Return on Equity (ROE)</label>
+                <input type="number" name="roe" step="0.001" 
+                       placeholder="e.g. 0.15" required>
+            </div>
+            <div class="form-group">
+                <label>Net Income</label>
+                <input type="number" name="net_income" step="0.001" 
+                       placeholder="e.g. 39.27" required>
+            </div>
+            <div class="form-group">
+                <label>Profit Margin</label>
+                <input type="number" name="profit_margin" step="0.001" 
+                       placeholder="e.g. 0.14" required>
+            </div>
+            <div class="form-group">
+                <label>Total Assets</label>
+                <input type="number" name="total_assets" step="0.001" 
+                       placeholder="e.g. 125273" required>
+            </div>
+            <div class="form-group">
+                <label>Liquidity Ratio</label>
+                <input type="number" name="liquidity" step="0.001" 
+                       placeholder="e.g. 0.27" required>
+            </div>
+            <div class="form-group">
+                <label>Cash Flow</label>
+                <input type="number" name="cash_flow" step="0.001" 
+                       placeholder="e.g. 996" required>
+            </div>
+            <div class="form-group">
+                <label>Debt Ratio</label>
+                <input type="number" name="debt_ratio" step="0.001" 
+                       placeholder="e.g. 0.24" required>
+            </div>
+            <div class="form-group">
+                <label>Leverage Ratio</label>
+                <input type="number" name="leverage" step="0.001" 
+                       placeholder="e.g. 0.30" required>
+            </div>
+
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+
+        {% if prediction == 1 %}
+        <div class="result distressed">
+            <h2>⚠️ High Risk of Financial Distress</h2>
+            <p>Confidence: {{ probability }}%</p>
+        </div>
+        {% else %}
+        <div class="result healthy">
+            <h2>✅ Financially Healthy</h2>
+            <p>Confidence: {{ 100 - probability }}%</p>
+        </div>
+        {% endif %}
+
+        <a href="/" class="back-btn">← Predict Another Company</a>
+    </div>
+</body>
+</html>
